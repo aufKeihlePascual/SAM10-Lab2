@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ContactController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PageController;
 
 /*
 |--------------------------------------------------------------------------
@@ -15,18 +16,8 @@ use Illuminate\Support\Facades\Route;
 */
 
 
-// Imagine Laravel is a receptionist at an office.
-//  When someone (browser) walks in and asks for something (a URL), 
-// Laravel checks the routes and says, ‘Let me connect you 
-// to the right department (controller/view).'
-
-Route::get('/', function () {
-    return view('welcome');
-});
-
-
-Route::get('/greet', function () {
-    return view('greet');
-});
-
-Route::get('/contact', [ContactController::class, 'index']);
+Route::get('/', [PageController::class, 'home'])->name('home');
+Route::get('/about', [PageController::class, 'about'])->name('about');
+Route::get('/contact', [PageController::class, 'contact'])->name('contact');
+Route::get('/sample_form', [PageController::class, 'sample_form'])->name('sample_form');
+Route::post('/sample_form_submit', [PageController::class, 'sample_form_submit']);
